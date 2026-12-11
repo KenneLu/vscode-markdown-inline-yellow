@@ -1,0 +1,77 @@
+{
+	"name": "markdown-inline-yellow",
+	"displayName": "Markdown Inline Code Yellow Highlight",
+	"description": "Customizable warm-yellow inline code highlight for dark-mode VS Code Markdown Preview without affecting fenced code blocks.",
+	"version": "1.0.0",
+	"publisher": "kennelu",
+	"author": {
+		"name": "KenneLu"
+	},
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/KenneLu/vscode-markdown-inline-yellow.git"
+	},
+	"bugs": {
+		"url": "https://github.com/KenneLu/vscode-markdown-inline-yellow/issues"
+	},
+	"homepage": "https://github.com/KenneLu/vscode-markdown-inline-yellow#readme",
+	"engines": {
+		"vscode": "^1.70.0"
+	},
+	"categories": [
+		"Other"
+	],
+	"keywords": [
+		"markdown",
+		"markdown preview",
+		"inline code",
+		"highlight",
+		"dark theme"
+	],
+	"main": "./extension.js",
+	"browser": "./extension.js",
+	"activationEvents": [],
+	"scripts": {
+		"test": "node tests/test_extension.js",
+		"build": "python3 scripts/build_vsix.py --verify"
+	},
+	"contributes": {
+		"markdown.markdownItPlugins": true,
+		"configuration": {
+			"title": "Markdown Inline Code Yellow Highlight",
+			"properties": {
+				"markdownInlineYellow.enabled": {
+					"type": "boolean",
+					"default": true,
+					"order": 0,
+					"description": "Enable custom inline code highlight in dark-mode Markdown Preview."
+				},
+				"markdownInlineYellow.color": {
+					"type": "string",
+					"default": "#f5d278",
+					"order": 1,
+					"markdownDescription": "Inline code text color in dark mode (presets: `#f5d278` bright warm gold, `#ebc97a` soft gold, `#ffd866` Monokai amber, `#caaf76` muted Antigravity gold). Leave empty `\"\"` to keep theme default."
+				},
+				"markdownInlineYellow.background": {
+					"type": "string",
+					"default": "#252526",
+					"order": 2,
+					"markdownDescription": "Inline code pill background color in dark mode (e.g. `#252526` neutral charcoal to avoid blue-tinted tint washout). Leave empty `\"\"` to keep theme default."
+				},
+				"markdownInlineYellow.fontSize": {
+					"type": "string",
+					"default": "92%",
+					"order": 3,
+					"markdownDescription": "Inline code font size (e.g. `92%`, `95%`, `0.92em`). Leave empty `\"\"` to keep theme default (`85%`)."
+				},
+				"markdownInlineYellow.fontWeight": {
+					"type": "string",
+					"default": "",
+					"order": 4,
+					"markdownDescription": "Inline code font weight (e.g. `500` for slightly crisper strokes while preserving bold `<strong><code>` at `700`). Leave empty `\"\"` to inherit normal/bold weight."
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,40 @@
+name: ci
+
+on:
+  push:
+    branches: ["**"]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: test & package
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Syntax check extension.js
+        run: node --check extension.js
+
+      - name: Run unit tests
+        run: node tests/test_extension.js
+
+      - name: Build and verify deterministic VSIX
+        run: |
+          python3 scripts/build_vsix.py --verify --out-dir dist/run1
+          python3 scripts/build_vsix.py --verify --out-dir dist/run2
+          diff -q dist/run1/*.vsix dist/run2/*.vsix
+          cat dist/run1/*.sha256
