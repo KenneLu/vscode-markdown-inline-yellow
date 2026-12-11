@@ -44,7 +44,7 @@ The package and its checksum are written to `dist/`:
 
 ## Configuration (`settings.json`)
 
-All settings take effect immediately on save (`Ctrl+S`):
+All settings take effect immediately on save (`Ctrl+S`). In `settings.json`, `markdownInlineYellow.color` and `markdownInlineYellow.background` display an inline color swatch — click it to open VS Code's native interactive Color Picker (empty string `""` is also accepted without schema warnings):
 
 | Setting | Default | Description |
 |---|---|---|

@@ -49,15 +49,39 @@
 				},
 				"markdownInlineYellow.color": {
 					"type": "string",
+					"anyOf": [
+						{
+							"type": "string",
+							"format": "color-hex"
+						},
+						{
+							"type": "string",
+							"enum": [
+								""
+							]
+						}
+					],
 					"default": "#f5d278",
 					"order": 1,
-					"markdownDescription": "Inline code text color in dark mode (presets: `#f5d278` bright warm gold, `#ebc97a` soft gold, `#ffd866` Monokai amber, `#caaf76` muted Antigravity gold). Leave empty `\"\"` to keep theme default."
+					"markdownDescription": "Inline code text color in dark mode. Click the color swatch in `settings.json` to open VS Code's native color picker (presets: `#f5d278`, `#ebc97a`, `#ffd866`, `#caaf76`). Leave empty `\"\"` to keep theme default."
 				},
 				"markdownInlineYellow.background": {
 					"type": "string",
+					"anyOf": [
+						{
+							"type": "string",
+							"format": "color-hex"
+						},
+						{
+							"type": "string",
+							"enum": [
+								""
+							]
+						}
+					],
 					"default": "#252526",
 					"order": 2,
-					"markdownDescription": "Inline code pill background color in dark mode (e.g. `#252526` neutral charcoal to avoid blue-tinted tint washout). Leave empty `\"\"` to keep theme default."
+					"markdownDescription": "Inline code pill background color in dark mode. Click the color swatch in `settings.json` to open VS Code's native color picker (e.g. `#252526` neutral charcoal). Leave empty `\"\"` to keep theme default."
 				},
 				"markdownInlineYellow.fontSize": {
 					"type": "string",

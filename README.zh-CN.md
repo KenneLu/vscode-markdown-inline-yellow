@@ -44,7 +44,7 @@ python3 scripts/build_vsix.py --verify
 
 ## 配置项（`settings.json`）
 
-所有配置项在 `settings.json` 保存（`Ctrl+S`）后**立即刷新预览**：
+所有配置项在 `settings.json` 保存（`Ctrl+S`）后**立即刷新预览**。在 `settings.json` 文本视图中，`markdownInlineYellow.color` 和 `markdownInlineYellow.background` 的色值左侧会自动显示**实时色块**，点击即可呼出 VS Code 原生调色板（填写 `""` 留空同样合法，无校验警告）：
 
 | 配置项 | 默认值 | 说明 |
 |---|---|---|

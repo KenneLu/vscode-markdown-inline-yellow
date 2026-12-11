@@ -124,7 +124,22 @@ assert.strictEqual(props['markdownInlineYellow.fontWeight'].default, ext._test.D
 	assert.strictEqual(refreshCount, before + 1);
 }
 
-// 7. CHANGELOG contains the current package.json version
+// 7. Color settings expose native VS Code color-hex picker in settings.json while allowing ""
+for (const key of ['markdownInlineYellow.color', 'markdownInlineYellow.background']) {
+	const schema = props[key];
+	assert.strictEqual(schema.type, 'string', `${key} must keep top-level type=string for Settings UI`);
+	assert.ok(Array.isArray(schema.anyOf), `${key} must define anyOf`);
+	assert.ok(
+		schema.anyOf.some(item => item.format === 'color-hex'),
+		`${key} must declare format=color-hex for native settings.json color picker`
+	);
+	assert.ok(
+		schema.anyOf.some(item => Array.isArray(item.enum) && item.enum.includes('')),
+		`${key} must allow empty string "" without schema warnings`
+	);
+}
+
+// 8. CHANGELOG contains the current package.json version
 {
 	const changelog = fs.readFileSync(path.join(REPO_ROOT, 'CHANGELOG.md'), 'utf8');
 	assert.ok(
@@ -133,4 +148,4 @@ assert.strictEqual(props['markdownInlineYellow.fontWeight'].default, ext._test.D
 	);
 }
 
-console.log(`PASS: all 7 test suites succeeded for ${pkg.publisher}.${pkg.name}@${pkg.version}`);
+console.log(`PASS: all 8 test suites succeeded for ${pkg.publisher}.${pkg.name}@${pkg.version}`);
