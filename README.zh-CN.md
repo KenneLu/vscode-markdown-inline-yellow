@@ -23,7 +23,7 @@
 1. 前往 [Releases](https://github.com/KenneLu/vscode-markdown-inline-yellow/releases/latest) 下载 `kennelu.markdown-inline-yellow-<version>.vsix`。
 2. 在 VS Code 扩展面板右上角点 `...` → **从 VSIX 安装...**，或命令行执行：
    ```bash
-   code --install-extension ./kennelu.markdown-inline-yellow-1.0.0.vsix
+   code --install-extension ./kennelu.markdown-inline-yellow-1.1.0.vsix
    ```
    > **Remote SSH 用户注意**：如本机与远端都需使用，在本地窗口与 SSH 远端窗口各安装一次同一 `.vsix` 即可。
 
@@ -39,8 +39,8 @@ python3 scripts/build_vsix.py --verify
 
 构建产物输出在 `dist/`：
 
-- `dist/kennelu.markdown-inline-yellow-1.0.0.vsix`
-- `dist/kennelu.markdown-inline-yellow-1.0.0.vsix.sha256`
+- `dist/kennelu.markdown-inline-yellow-1.1.0.vsix`
+- `dist/kennelu.markdown-inline-yellow-1.1.0.vsix.sha256`
 
 ## 配置项（`settings.json`）
 
@@ -87,7 +87,7 @@ node tests/test_extension.js
 python3 scripts/build_vsix.py --verify
 ```
 
-推送版本标签（如 `git tag v1.0.0 && git push origin v1.0.0`）会自动触发 [`.github/workflows/release.yml`](.github/workflows/release.yml)，运行单测、构建 `.vsix` 与 `.sha256` 并自动发布到 GitHub Releases。
+推送版本标签（如 `git tag v1.1.0 && git push origin v1.1.0`）会自动触发 [`.github/workflows/release.yml`](.github/workflows/release.yml)，运行单测、构建 `.vsix` 与 `.sha256` 并自动发布到 GitHub Releases。
 
 ## 许可证
 

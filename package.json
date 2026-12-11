@@ -2,7 +2,7 @@
 	"name": "markdown-inline-yellow",
 	"displayName": "Markdown Inline Code Yellow Highlight",
 	"description": "Customizable warm-yellow inline code highlight for dark-mode VS Code Markdown Preview without affecting fenced code blocks.",
-	"version": "1.0.0",
+	"version": "1.1.0",
 	"publisher": "kennelu",
 	"author": {
 		"name": "KenneLu"

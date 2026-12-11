@@ -23,7 +23,7 @@ This extension solves that cleanly:
 1. Go to [Releases](https://github.com/KenneLu/vscode-markdown-inline-yellow/releases/latest) and download `kennelu.markdown-inline-yellow-<version>.vsix`.
 2. Install via VS Code UI (**Extensions** → `...` → **Install from VSIX...**) or CLI:
    ```bash
-   code --install-extension ./kennelu.markdown-inline-yellow-1.0.0.vsix
+   code --install-extension ./kennelu.markdown-inline-yellow-1.1.0.vsix
    ```
    > **Remote SSH users**: Install the same `.vsix` on both your local VS Code (for local files) and your SSH remote window (for remote workspaces).
 
@@ -39,8 +39,8 @@ python3 scripts/build_vsix.py --verify
 
 The package and its checksum are written to `dist/`:
 
-- `dist/kennelu.markdown-inline-yellow-1.0.0.vsix`
-- `dist/kennelu.markdown-inline-yellow-1.0.0.vsix.sha256`
+- `dist/kennelu.markdown-inline-yellow-1.1.0.vsix`
+- `dist/kennelu.markdown-inline-yellow-1.1.0.vsix.sha256`
 
 ## Configuration (`settings.json`)
 
@@ -79,7 +79,7 @@ node tests/test_extension.js
 python3 scripts/build_vsix.py --verify
 ```
 
-Pushing a version tag (`v*`, e.g., `git tag v1.0.0 && git push origin v1.0.0`) triggers [`.github/workflows/release.yml`](.github/workflows/release.yml), which runs all tests, packages the deterministic `.vsix` + `.sha256`, and publishes a GitHub Release automatically.
+Pushing a version tag (`v*`, e.g., `git tag v1.1.0 && git push origin v1.1.0`) triggers [`.github/workflows/release.yml`](.github/workflows/release.yml), which runs all tests, packages the deterministic `.vsix` + `.sha256`, and publishes a GitHub Release automatically.
 
 ## License
 
